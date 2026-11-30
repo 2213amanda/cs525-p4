@@ -845,6 +845,26 @@ bool flow_table_add(flow_table_t *table,
                     endpoint_t dst,
                     uint32_t original_len);
 
+                    
+/*
+ * Calculate the next capacity of a flow table.
+ *
+ * If capacity is zero, the initial capacity is set to 4.
+ * Otherwise, the current capacity is doubled.
+ *
+ * Checks for integer overflow when doubling the capacity and
+ * when calculating the total allocation size in bytes.
+ *
+ * Returns true on success and stores the result in *new_capacity.
+ * Returns false if new_capacity is NULL or either calculation
+ * would overflow.
+ *
+ * The output value remains unchanged on failure.
+ * This function does not allocate memory or modify a flow table.
+ */
+bool flow_table_next_capacity(size_t capacity,
+                              size_t *new_capacity);                    
+
 
 /*
  * Print all flows in the order they were first observed.
